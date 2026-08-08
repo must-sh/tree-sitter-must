@@ -117,13 +117,6 @@ export default grammar({
       $.while_expr,
       $.assign_expr,
       $.logical_or_expr,
-      $.logical_and_expr,
-      $.comparison_expr,
-      $.additive_expr,
-      $.multiplicative_expr,
-      $.unary_expr,
-      $.range_expr,
-      $.primary_expr,
     ),
 
     let_expr: $ => prec.right(-1, seq('let', $.pattern, '=', $.expression, 'in', $.expression)),
@@ -134,32 +127,24 @@ export default grammar({
     ),
     while_expr: $ => seq('while', $.expression, '{', $.expression, '}'),
 
-    assign_expr: $ => prec.right(PREC.ASSIGN, seq($.expression, '=', $.expression)),
+    // Cascading expressions pass down to tighter-binding operators
+    assign_expr: $ => prec.right(PREC.ASSIGN, seq($.logical_or_expr, '=', $.assign_expr)),
 
-    logical_or_expr: $ => prec.left(PREC.LOGICAL_OR, seq($.expression, '||', $.expression)),
-    logical_and_expr: $ => prec.left(PREC.LOGICAL_AND, seq($.expression, '&&', $.expression)),
+    logical_or_expr: $ => prec.left(PREC.LOGICAL_OR, seq($.logical_or_expr, '||', $.logical_and_expr)),
+    logical_and_expr: $ => prec.left(PREC.LOGICAL_AND, seq($.logical_and_expr, '&&', $.comparison_expr)),
 
-    comparison_expr: $ => choice(
-      prec.left(PREC.COMPARISON, seq($.expression, choice('==', '!=', '<', '>', '<=', '>='), $.expression)),
+    comparison_expr: $ => prec.left(PREC.COMPARISON, seq($.comparison_expr, choice('==', '!=', '<', '>', '<=', '>='), $.additive_expr)),
 
+    additive_expr: $ => prec.left(PREC.ADDITIVE, seq($.additive_expr, choice('+', '-'), $.multiplicative_expr)),
+
+    multiplicative_expr: $ => prec.left(PREC.MULTIPLICATIVE, seq($.multiplicative_expr, choice('*', '/', '%'), $.unary_expr)),
+
+    unary_expr: $ => choice(
+      prec.right(PREC.UNARY, seq(choice('*', '&', '!', '-'), $.unary_expr)),
+      $.range_expr
     ),
 
-    additive_expr: $ => choice(
-      prec.left(PREC.ADDITIVE, seq($.expression, choice('+', '-'), $.expression)),
-
-    ),
-
-    multiplicative_expr: $ => choice(
-      prec.left(PREC.MULTIPLICATIVE, seq($.expression, choice('*', '/', '%'), $.expression)),
-
-    ),
-
-    unary_expr: $ => prec.right(PREC.UNARY, choice(
-      seq(choice('*', '&', '!', '-'), $.expression),
-
-    )),
-
-    range_expr: $ => prec.left(PREC.RANGE, seq($.expression, '..', $.expression)),
+    range_expr: $ => prec.left(PREC.RANGE, seq($.primary_expr, '..', $.primary_expr)),
 
     primary_expr: $ => choice(
       $.tuple_expr,

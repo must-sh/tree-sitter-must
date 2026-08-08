@@ -8,7 +8,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "additive_expr",
+          "named": true
+        },
+        {
+          "type": "multiplicative_expr",
           "named": true
         }
       ]
@@ -57,7 +61,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "assign_expr",
+          "named": true
+        },
+        {
+          "type": "logical_or_expr",
           "named": true
         }
       ]
@@ -111,7 +119,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "additive_expr",
+          "named": true
+        },
+        {
+          "type": "comparison_expr",
           "named": true
         }
       ]
@@ -126,15 +138,7 @@
       "required": true,
       "types": [
         {
-          "type": "additive_expr",
-          "named": true
-        },
-        {
           "type": "assign_expr",
-          "named": true
-        },
-        {
-          "type": "comparison_expr",
           "named": true
         },
         {
@@ -146,31 +150,11 @@
           "named": true
         },
         {
-          "type": "logical_and_expr",
-          "named": true
-        },
-        {
           "type": "logical_or_expr",
           "named": true
         },
         {
-          "type": "multiplicative_expr",
-          "named": true
-        },
-        {
-          "type": "primary_expr",
-          "named": true
-        },
-        {
-          "type": "range_expr",
-          "named": true
-        },
-        {
           "type": "seq_expr",
-          "named": true
-        },
-        {
-          "type": "unary_expr",
           "named": true
         },
         {
@@ -333,7 +317,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "comparison_expr",
+          "named": true
+        },
+        {
+          "type": "logical_and_expr",
           "named": true
         }
       ]
@@ -348,7 +336,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "logical_and_expr",
+          "named": true
+        },
+        {
+          "type": "logical_or_expr",
           "named": true
         }
       ]
@@ -363,7 +355,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "multiplicative_expr",
+          "named": true
+        },
+        {
+          "type": "unary_expr",
           "named": true
         }
       ]
@@ -499,7 +495,7 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "primary_expr",
           "named": true
         }
       ]
@@ -724,7 +720,11 @@
       "required": true,
       "types": [
         {
-          "type": "expression",
+          "type": "range_expr",
+          "named": true
+        },
+        {
+          "type": "unary_expr",
           "named": true
         }
       ]
