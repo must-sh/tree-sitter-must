@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "must",
+      "camelcase": "Must",
+      "title": "Must",
+      "scope": "source.must",
+      "file-types": [
+        "must"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^must$",
+      "class-name": "TreeSitterMust"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Parser for Must programming language.",
+    "authors": [
+      {
+        "name": "Dominik Muc",
+        "email": "me@dominikmuc.com",
+        "url": "https://dominikmuc.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/must-sh/tree-sitter-must",
+      "funding": "https://dominikmuc.com"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
