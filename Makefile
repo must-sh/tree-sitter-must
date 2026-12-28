@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-must
 HOMEPAGE_URL := https://github.com/must-sh/tree-sitter-must
-VERSION := 0.1.0
+VERSION := 0.2.0
 DESCRIPTION := Parser for Must programming language.
 
 # repository
