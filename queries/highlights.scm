@@ -2,125 +2,131 @@
 ;; Keywords
 ;; ============================================================================
 
+[
+  "pub"
+  "extern"
+  "module"
+  "static"
+  "type"
+  "mut"
+  "let"
+  "in"
+  "if"
+  "else"
+  "while"
+  "match"
+  "as"
+] @keyword
+
 "fn" @keyword.function
-"struct" @keyword
-"import" @keyword.import
-"extern" @keyword
-"let" @keyword
-"in" @keyword
-"if" @keyword.conditional
-"else" @keyword.conditional
-"while" @keyword.repeat
-"mut" @keyword
-"as" @keyword
-"true" @constant.builtin
-"false" @constant.builtin
 
-;; ============================================================================
-;; Functions
-;; ============================================================================
-
-;; Function definitions: Match identifier inside fn_def
-(fn_def (identifier) @function)
-
-;; Function calls
-(call_expr) @function.call
+[
+  "true"
+  "false"
+] @constant.builtin
 
 ;; ============================================================================
 ;; Types
 ;; ============================================================================
 
-(primitive_type) @type
+(primitive_type) @type.builtin
 
-;; Match identifier inside type context
-(type (identifier) @type)
+(type_def (identifier) @type)
+(type_path (identifier) @type)
+(type_params (identifier) @type.parameter)
 
-;; Pointer and array types
-(pointer_type) @type
-(array_type) @type
-(slice_type) @type
-(tuple_type) @type
+(anon_type_item (identifier) @property)
+
+;; ============================================================================
+;; Modules & Statics
+;; ============================================================================
+
+(module_def (identifier) @module)
+(static_def (identifier) @constant)
 
 ;; ============================================================================
 ;; Variables & Patterns
 ;; ============================================================================
 
-;; Let bindings: Match identifier inside pattern
-(let_expr (pattern (identifier_pattern) @variable))
-(let_expr (pattern (mutable_pattern) @variable))
+(expr_path (identifier) @variable)
 
-;; General variable usage (fallback)
-;; This will catch identifiers that are not in type or function definition contexts
-(identifier) @variable
+(primitive_pattern (identifier) @variable)
+(mut_pattern (identifier) @variable)
+(wildcard_pattern) @variable
 
-;; Patterns
-(pattern (identifier_pattern) @variable)
-(pattern (mutable_pattern) @variable)
-(tuple_pattern) @variable
+(fn_arg (primitive_pattern (identifier) @variable.parameter))
+(fn_arg (primitive_pattern (mut_pattern (identifier) @variable.parameter)))
+(call_arg (identifier) @variable.parameter)
 
 ;; ============================================================================
 ;; Literals
 ;; ============================================================================
 
 (string_literal) @string
-(char_literal) @string
-(integer_literal) @number
-(bool_literal) @boolean
+(char_literal) @character
+(number_literal) @number
+(float_literal) @number
+(boolean_literal) @boolean
 
 ;; ============================================================================
 ;; Operators & Punctuation
 ;; ============================================================================
 
-;; Assignment and Logic
-"=" @operator
-"||" @operator
-"&&" @operator
-".." @operator
+[
+  "="
+  "+" "-" "*" "/" "%"
+  "==" "!=" "<" ">" "<=" ">="
+  "&&" "||" "!" "&"
+  ".."
+  "->"
+  "~"
+  "::"
+] @operator
 
-;; Comparison
-"==" @operator
-"!=" @operator
-"<" @operator
-">" @operator
-"<=" @operator
-">=" @operator
+[
+  "(" ")"
+  "[" "]"
+  "{" "}"
+  ".{"
+] @punctuation.bracket
 
-;; Arithmetic
-"+" @operator
-"-" @operator
-"*" @operator
-"/" @operator
-"%" @operator
+(type_app_open) @punctuation.bracket
 
-;; Unary
-"!" @operator
-"&" @operator
-
-;; Delimiters
-"->" @operator
-":" @punctuation.delimiter
-"," @punctuation.delimiter
-"." @punctuation.delimiter
-"(" @punctuation.bracket
-")" @punctuation.bracket
-"{" @punctuation.bracket
-"}" @punctuation.bracket
-"[" @punctuation.bracket
-"]" @punctuation.bracket
+[
+  "." "," ":" ";"
+  "|"
+] @punctuation.delimiter
 
 ;; ============================================================================
 ;; Structures & Fields
 ;; ============================================================================
 
-(struct_def) @structure
-(struct_field) @field
-(struct_init) @structure
-(field_access) @field
-(struct_field_init) @field
+(struct_init_expr (expr_path (identifier) @type))
+(struct_init_field (identifier) @property)
+(field_expr (identifier) @property .)
+(variant_pattern (identifier) @property)
+
+;; ============================================================================
+;; Functions
+;; ============================================================================
+
+(fn_def (identifier) @function)
+
+(call_expr
+  . (expr_path (identifier) @function.call .))
+
+(call_expr
+  . (field_expr (identifier) @function.call .))
+
+(generic_call_expr
+  . (expr_path (identifier) @function.call .))
+
+(generic_call_expr
+  . (field_expr (identifier) @function.call .))
 
 ;; ============================================================================
 ;; Comments & Errors
 ;; ============================================================================
 
-;; (comment) @comment @spell
+(comment) @comment
 (ERROR) @error
